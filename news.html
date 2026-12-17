@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field news</title>
+<meta name="claude:search" content="A mobile-friendly news reader grouped by field (AI engineering, ML research, software engineering, data engineering, healthcare AI, jobs and immigration) that renders headlines from the last two months fetched by a Python script into news_data.js, with read tracking saved in the browser and a list of fixed reference sources.">
+<meta name="theme-color" content="#c2541a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f6f4ef; --fg: #1d2326; --muted: #5d666c; --line: #d6d1c6; --panel: #fbfaf7; --panel2: #efece4; --accent: #c2541a; --ok: #2f7d4f;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif; --font-mono: "IBM Plex Mono", Consolas, monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16191c; --fg: #e8e6df; --muted: #a2a7ab; --line: #363c42; --panel: #1e2327; --panel2: #262b30; --accent: #f08a4b; --ok: #6cc08a; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+a { color: var(--accent); }
+main { max-width: 980px; margin: 0 auto; padding: 0 14px 90px; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 -14px; padding: 8px 14px 6px; }
+.top .row { display: flex; align-items: center; gap: 8px; }
+.top h1 { font-size: 1.1rem; margin: 0; flex: 1; } .meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; font: inherit; font-size: 0.88rem; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; min-height: 36px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tools { display: flex; gap: 6px; align-items: center; padding: 2px 0 4px; }
+input[type=search] { flex: 1; min-width: 0; font: inherit; font-size: 0.95rem; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); }
+button.btn, a.btn { font: inherit; font-size: 0.88rem; min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+button.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.how { font-size: 0.88rem; color: var(--muted); margin: 12px 0; } code { font-family: var(--font-mono); font-size: 0.86em; background: var(--panel2); padding: 1px 5px; border-radius: 4px; }
+details.field { margin: 12px 0; } details.field summary { list-style: none; cursor: pointer; font-size: 1.05rem; font-weight: 600; padding: 10px 0; min-height: 44px; display: flex; justify-content: space-between; align-items: center; }
+details.field summary::-webkit-details-marker { display: none; } details.field summary .meta { font-weight: 400; }
+.feed { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
+.feed h3 { margin: 0 0 4px; font-size: 0.98rem; display: flex; gap: 8px; align-items: baseline; justify-content: space-between; } .feed h3 a { color: var(--fg); text-decoration: none; }
+.feed.failed { opacity: 0.7; } .err { color: var(--muted); font-size: 0.88rem; }
+ul.items { list-style: none; margin: 0; padding: 0; }
+ul.items li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 10px 0; border-top: 1px dashed var(--line); align-items: start; }
+ul.items li:first-child { border-top: 0; }
+ul.items input { margin: 3px 0 0; accent-color: var(--accent); width: 22px; height: 22px; }
+ul.items .d { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; }
+ul.items a { text-decoration: none; color: var(--fg); font-weight: 600; line-height: 1.35; display: block; }
+ul.items li.read a { color: var(--muted); font-weight: 400; }
+ul.items .s { display: block; font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+.fixed { background: var(--panel2); border-radius: 12px; padding: 12px 14px; margin: 24px 0; } .fixed h2 { margin: 0 0 6px; font-size: 1.05rem; } .fixed li { margin: 6px 0; font-size: 0.95rem; }
+@media (min-width: 760px) { .top h1 { font-size: 1.3rem; } }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div class="row"><h1>Field news</h1><span class="meta" id="gen"></span></div>
+  <div class="chips" id="fields"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="filter headlines">
+    <button class="btn" id="hideread" type="button" aria-pressed="false">Hide read</button>
+    <a class="btn" href="index.html">Checklist</a>
+  </div>
+</div>
+<p class="how">Headlines from this month and last month, grouped by field. Tap a headline to open it; it is marked read. The hosted copy refreshes itself every morning; the local copy refreshes with <code>refresh_news.bat</code>.</p>
+
+<div id="out"></div>
+
+<div class="fixed">
+  <h2>Fixed reference pages (no feed; check monthly)</h2>
+  <ul>
+    <li><a href="https://lmarena.ai/" target="_blank" rel="noopener">LMArena leaderboard</a> and <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>: which models lead, at what price and speed.</li>
+    <li><a href="https://docs.anthropic.com/en/release-notes/overview" target="_blank" rel="noopener">Anthropic release notes</a> and <a href="https://platform.openai.com/docs/changelog" target="_blank" rel="noopener">OpenAI changelog</a>: API changes you will be asked about.</li>
+    <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP spec and changelog</a>.</li>
+    <li><a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench</a> and <a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank" rel="noopener">Open LLM leaderboard</a>.</li>
+    <li><a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">FDA AI-enabled device list</a>.</li>
+    <li><a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process" target="_blank" rel="noopener">USCIS H-1B registration page</a> (FY2028 dates post here, usually late January) and <a href="https://global.rutgers.edu/opt" target="_blank" rel="noopener">Rutgers Global OPT page</a>.</li>
+    <li><a href="https://flag.dol.gov/wage-data/wage-search" target="_blank" rel="noopener">DOL OFLC wage search</a>: recheck Level I/II after Feb 9 2027.</li>
+    <li><a href="https://careers.rutgers.edu/fair" target="_blank" rel="noopener">Rutgers Mega Fair employer list</a> (posts after Jan 22 2027).</li>
+  </ul>
+</div>
+</main>
+<script src="news_data.js"></script>
+<script>
+(function () {
+  const KEY = "news.v1";
+  const wide = window.matchMedia("(min-width: 760px)").matches;
+  let state = { field: "all", read: {}, hideRead: false, open: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === "object") state = Object.assign(state, s); } catch (e) {}
+  if (!state.open) state.open = {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function $(id) { return document.getElementById(id); }
+  if (typeof NEWS === "undefined") { $("out").innerHTML = '<p class="err">No news_data.js yet. Run the refresh script once, then reload.</p>'; return; }
+  const cutoff = Date.now() - 90 * 86400000; for (const k in state.read) if (state.read[k] < cutoff) delete state.read[k];
+  $("gen").textContent = "refreshed " + NEWS.generated.slice(0, 10);
+  function isOpen(id) { return id in state.open ? !!state.open[id] : true; }
+  function renderFields() {
+    const all = [["all", "All"]].concat(NEWS.fields.map(f => [f.id, f.title]));
+    $("fields").innerHTML = all.map(([k, v]) => `<button type="button" class="chip" data-field="${k}" aria-pressed="${k === state.field}">${esc(v)}</button>`).join("");
+    $("hideread").setAttribute("aria-pressed", String(state.hideRead));
+  }
+  function render() {
+    const q = $("q").value.trim().toLowerCase();
+    $("out").innerHTML = NEWS.fields.filter(f => state.field === "all" || f.id === state.field).map(f => {
+      const feeds = NEWS.feeds.filter(x => x.field === f.id);
+      const count = feeds.reduce((a, x) => a + x.items.length, 0);
+      const unread = feeds.reduce((a, x) => a + x.items.filter(it => !state.read[it.url]).length, 0);
+      return `<details class="field" data-f="${f.id}"${isOpen(f.id) || state.field !== "all" ? " open" : ""}><summary>${esc(f.title)} <span class="meta">${unread} unread / ${count}</span></summary>${feeds.map(fd => {
+        if (!fd.ok) return `<div class="feed failed"><h3>${esc(fd.name)} <span class="meta">unavailable</span></h3><div class="err">${esc(fd.error || "")} · <a href="${esc(fd.url)}" target="_blank" rel="noopener">open site</a></div></div>`;
+        const items = fd.items.filter(it => !q || (it.title + " " + it.summary).toLowerCase().includes(q)).filter(it => !(state.hideRead && state.read[it.url]));
+        if (!items.length && (q || state.hideRead)) return "";
+        return `<div class="feed"><h3><a href="${esc(fd.url)}" target="_blank" rel="noopener">${esc(fd.name)}</a><span class="meta">${fd.items.length}</span></h3>
+          ${items.length ? `<ul class="items">${items.map(it => `<li class="${state.read[it.url] ? "read" : ""}"><input type="checkbox" data-url="${esc(it.url)}" ${state.read[it.url] ? "checked" : ""} title="mark read"><span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>${it.summary ? `<span class="s">${esc(it.summary)}</span>` : ""}<span class="d">${esc(it.date)}</span></span></li>`).join("")}</ul>` : '<div class="err">nothing in the window</div>'}
+        </div>`;
+      }).join("")}</details>`;
+    }).join("");
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-field]"); if (b) { state.field = b.dataset.field; save(); renderFields(); render(); }
+    if (e.target.id === "hideread") { state.hideRead = !state.hideRead; save(); renderFields(); render(); }
+    const a = e.target.closest("ul.items a"); if (a) { state.read[a.href] = Date.now(); save(); a.closest("li").classList.add("read"); const cb = a.closest("li").querySelector("input"); if (cb) cb.checked = true; }
+  });
+  document.addEventListener("toggle", e => { const d = e.target; if (d instanceof HTMLDetailsElement && d.dataset.f && state.field === "all") { state.open[d.dataset.f] = d.open; save(); } }, true);
+  document.addEventListener("change", e => {
+    const c = e.target.closest("input[data-url]"); if (!c) return;
+    if (c.checked) state.read[c.dataset.url] = Date.now(); else delete state.read[c.dataset.url];
+    save(); c.closest("li").classList.toggle("read", c.checked);
+  });
+  $("q").addEventListener("input", render);
+  renderFields(); render();
+})();
+</script>
+</body>
+</html>

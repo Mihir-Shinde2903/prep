@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job-hunt process map</title>
+<meta name="claude:search" content="A process map of a job-application pipeline for a new-grad software engineer: seven hand-drawn flow diagrams, including a current-versus-proposed comparison, showing how job postings are found and verified, scored for relevance, logged to a Notion tracker, matched with a one-page resume variant, applied to, followed by recruiter outreach and follow-up, with memory files recording state. Read-only reference page with figures and short captions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one reading column, each figure a full-width scrollable strip */
+  --bg: #f6f4ef; --fg: #1d2326; --muted: #5d666c; --line: #c9c4b8;
+  --panel: #fbfaf7; --accent: #c2541a; --store: #d9e4ea; --gate: #ece3c6; --lane: #e8e6df;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #16191c; --fg: #e8e6df; --muted: #a2a7ab; --line: #3b4248; --panel: #1e2327; --accent: #f08a4b; --store: #243440; --gate: #3a3524; --lane: #262a2e; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #16191c; --fg: #e8e6df; --muted: #a2a7ab; --line: #3b4248; --panel: #1e2327; --accent: #f08a4b; --store: #243440; --gate: #3a3524; --lane: #262a2e; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); line-height: 1.5; }
+main { max-width: 1240px; margin: 0 auto; padding: 32px 16px 64px; }
+header h1 { font-size: 2rem; margin: 0 0 8px; text-wrap: balance; }
+header p { max-width: 68ch; color: var(--muted); margin: 0 0 8px; }
+nav ol { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 16px 0 0; list-style: none; }
+nav a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); }
+nav a:hover, nav a:focus-visible { border-color: var(--accent); outline: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0 0; font-size: 0.95rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 18px; height: 14px; border: 1.5px solid var(--fg); border-radius: 4px; display: inline-block; }
+.sw.store { background: var(--store); border-radius: 2px; } .sw.gate { background: var(--gate); } .sw.human { background: var(--accent); border-color: var(--accent); } .sw.lane { background: var(--lane); border-style: dashed; }
+section { margin-top: 48px; }
+h2 { font-size: 1.35rem; margin: 0 0 12px; text-wrap: balance; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.scroll { overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 900px; height: auto; color: var(--fg); }
+figcaption { margin-top: 12px; color: var(--muted); max-width: 90ch; font-size: 0.95rem; }
+.bx { fill: var(--panel); stroke: currentColor; stroke-width: 1.3; }
+.bx.store { fill: var(--store); } .bx.gate { fill: var(--gate); } .bx.lane { fill: var(--lane); stroke-dasharray: 4 3; }
+.bx.human { fill: var(--accent); stroke: var(--accent); }
+text { fill: currentColor; font-family: var(--font-body); }
+.t { font-size: 13px; font-weight: 600; } .s { font-size: 11px; fill: var(--muted); }
+.human + text, .human + text + text, .human + text + text + text { fill: #fff; }
+.lbl { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; } .lane { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: var(--muted); }
+.al { font-size: 11px; fill: var(--muted); } .cap { font-size: 12px; fill: var(--muted); }
+.ar { stroke: currentColor; stroke-width: 1.3; fill: none; } .ar.dash { stroke-dasharray: 5 4; stroke: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+code { font-family: var(--font-mono); font-size: 0.9em; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } header h1 { font-size: 1.6rem; } }
+svg { max-width: 100%; height: auto; } body { -webkit-text-size-adjust: 100%; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Job-hunt process map</h1>
+<p>How the application machine in <code>D:\Rutgers\job</code> runs as of December 16, 2026: finding postings, deciding what to apply to, building the resume that goes out, reaching out afterward, and recording what happened. Orange boxes are the only steps a human performs; everything else is Claude plus scripts.</p>
+<nav><ol><li><a href="#overview">How the whole machine fits together</a></li>
+<li><a href="#scan">Scan: four lanes, same funnel</a></li>
+<li><a href="#resume">Resume system: one source of truth, three variants, frozen copies</a></li>
+<li><a href="#apply">Per-application pipeline: the nine SOP steps</a></li>
+<li><a href="#relevance">Relevance scoring rubric</a></li>
+<li><a href="#outreach">Outreach and follow-up loop</a></li>
+<li><a href="#compare">Current flow vs proposed flow, side by side</a></li></ol></nav>
+<div class="legend">
+<span><i class="sw"></i>process step</span>
+<span><i class="sw gate"></i>decision or check</span>
+<span><i class="sw store"></i>data store or file</span>
+<span><i class="sw human"></i>Mihir does this</span>
+<span><i class="sw lane"></i>rules or context</span>
+</div>
+</header>
+
+<section id="overview">
+<h2>How the whole machine fits together</h2>
+<figure>
+<div class="scroll"><svg role="img" aria-label="Overview of the job-hunt pipeline from job sources to Notion, resume system, application steps, outreach and memory" viewBox="0 0 1240 860" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<text class="lane" x="24" y="56" text-anchor="start">DISCOVER</text>
+<text class="lane" x="24" y="318" text-anchor="start">DECIDE + APPLY</text>
+<text class="lane" x="24" y="596" text-anchor="start">REACH OUT + TRACK</text>
+<rect class="bx" x="90" y="60" width="180" height="96" rx="10"/>
+<text class="t" x="180.0" y="82" text-anchor="middle">Job sources</text>
+<text class="s" x="180.0" y="100" text-anchor="middle">Greenhouse / Ashby / Lever JSON</text>
+<text class="s" x="180.0" y="114" text-anchor="middle">Workday CXS, amazon.jobs</text>
+<text class="s" x="180.0" y="128" text-anchor="middle">LinkedIn guest pages</text>
+<text class="s" x="180.0" y="142" text-anchor="middle">GitHub new-grad boards, YC WaaS</text>
+<rect class="bx" x="320" y="60" width="180" height="96" rx="10"/>
+<text class="t" x="410.0" y="82" text-anchor="middle">Scan</text>
+<text class="s" x="410.0" y="100" text-anchor="middle">3 lane agents + linkedin_search.py</text>
+<text class="s" x="410.0" y="114" text-anchor="middle">spec: Job_Search_Prompt.md</text>
+<text class="s" x="410.0" y="128" text-anchor="middle">window: posted in last 5 weeks</text>
+<rect class="bx" x="550" y="60" width="180" height="96" rx="10"/>
+<text class="t" x="640.0" y="82" text-anchor="middle">Verify each posting</text>
+<text class="s" x="640.0" y="100" text-anchor="middle">live on the company ATS</text>
+<text class="s" x="640.0" y="114" text-anchor="middle">work-auth line (verbatim)</text>
+<text class="s" x="640.0" y="128" text-anchor="middle">YOE line, grad window</text>
+<text class="s" x="640.0" y="142" text-anchor="middle">avoid-list, blocked companies</text>
+<rect class="bx gate" x="780" y="60" width="180" height="96" rx="10"/>
+<text class="t" x="870.0" y="82" text-anchor="middle">Verdict + Relevance</text>
+<text class="s" x="870.0" y="100" text-anchor="middle">fit / reach / skip</text>
+<text class="s" x="870.0" y="114" text-anchor="middle">score 0-100 by rubric</text>
+<text class="s" x="870.0" y="128" text-anchor="middle">dedupe vs tracker snapshot</text>
+<rect class="bx store" x="1010" y="60" width="200" height="96" rx="4"/>
+<text class="t" x="1110.0" y="82" text-anchor="middle">Notion tracker</text>
+<text class="s" x="1110.0" y="100" text-anchor="middle">198 rows, 91 To Apply (Dec 16)</text>
+<text class="s" x="1110.0" y="114" text-anchor="middle">Company, Role, Link, Sponsorship,</text>
+<text class="s" x="1110.0" y="128" text-anchor="middle">Track, Relevance, Posted, Deadline</text>
+<line class="ar" x1="270" y1="108.0" x2="320" y2="108.0" marker-end="url(#arrow)"/>
+<text class="al" x="295.0" y="102.0" text-anchor="middle">pull + parse</text>
+<line class="ar" x1="500" y1="108.0" x2="550" y2="108.0" marker-end="url(#arrow)"/>
+<text class="al" x="525.0" y="102.0" text-anchor="middle">candidates</text>
+<line class="ar" x1="730" y1="108.0" x2="780" y2="108.0" marker-end="url(#arrow)"/>
+<text class="al" x="755.0" y="102.0" text-anchor="middle">quotes</text>
+<line class="ar" x1="960" y1="108.0" x2="1010" y2="108.0" marker-end="url(#arrow)"/>
+<text class="al" x="985.0" y="102.0" text-anchor="middle">auto-log fits</text>
+<rect class="bx store" x="90" y="290" width="180" height="70" rx="4"/>
+<text class="t" x="180.0" y="312" text-anchor="middle">notion_cache.json</text>
+<text class="s" x="180.0" y="330" text-anchor="middle">local export, 2 query pages</text>
+<rect class="bx" x="320" y="290" width="180" height="70" rx="10"/>
+<text class="t" x="410.0" y="312" text-anchor="middle">pipeline.py batch</text>
+<text class="s" x="410.0" y="330" text-anchor="middle">rank: Relevance + sponsor + fresh</text>
+<text class="s" x="410.0" y="344" text-anchor="middle">deadline within 10 days jumps queue</text>
+<rect class="bx" x="550" y="290" width="180" height="70" rx="10"/>
+<text class="t" x="640.0" y="312" text-anchor="middle">Apply pipeline (per role)</text>
+<text class="s" x="640.0" y="330" text-anchor="middle">read JD, 4 gates, frozen resume,</text>
+<text class="s" x="640.0" y="344" text-anchor="middle">ATS tailor, form walkthrough</text>
+<rect class="bx human" x="780" y="290" width="180" height="70" rx="10"/>
+<text class="t" x="870.0" y="312" text-anchor="middle">Mihir submits</text>
+<text class="s" x="870.0" y="330" text-anchor="middle">uploads the frozen PDF</text>
+<text class="s" x="870.0" y="344" text-anchor="middle">auth: No / sponsorship: Yes</text>
+<rect class="bx store" x="1010" y="290" width="200" height="70" rx="4"/>
+<text class="t" x="1110.0" y="312" text-anchor="middle">Mark Applied</text>
+<text class="s" x="1110.0" y="330" text-anchor="middle">Date Applied + Resume Used</text>
+<text class="s" x="1110.0" y="344" text-anchor="middle">refresh status memory</text>
+<path class="ar" d="M 1110 156 L 1110 230 L 180 230 L 180 290" marker-end="url(#arrow)"/>
+<text class="al" x="640" y="224" text-anchor="middle">export when SQL quota allows</text>
+<line class="ar" x1="270" y1="325.0" x2="320" y2="325.0" marker-end="url(#arrow)"/>
+<text class="al" x="295.0" y="319.0" text-anchor="middle">ranked stack</text>
+<line class="ar" x1="500" y1="325.0" x2="550" y2="325.0" marker-end="url(#arrow)"/>
+<text class="al" x="525.0" y="319.0" text-anchor="middle">next role</text>
+<line class="ar" x1="730" y1="325.0" x2="780" y2="325.0" marker-end="url(#arrow)"/>
+<text class="al" x="755.0" y="319.0" text-anchor="middle">frozen PDF + answers</text>
+<line class="ar" x1="960" y1="325.0" x2="1010" y2="325.0" marker-end="url(#arrow)"/>
+<text class="al" x="985.0" y="319.0" text-anchor="middle">confirms</text>
+<line class="ar" x1="1110.0" y1="290" x2="1110.0" y2="156" marker-end="url(#arrow)"/>
+<text class="al" x="1120.0" y="227.0" text-anchor="start">status</text>
+<rect class="bx store" x="90" y="420" width="180" height="70" rx="4"/>
+<text class="t" x="180.0" y="442" text-anchor="middle">Resume_Master_Reference.md</text>
+<text class="s" x="180.0" y="460" text-anchor="middle">content bank, source of truth</text>
+<text class="s" x="180.0" y="474" text-anchor="middle">verified vs GitHub repos</text>
+<rect class="bx" x="320" y="420" width="180" height="70" rx="10"/>
+<text class="t" x="410.0" y="442" text-anchor="middle">Master .docx</text>
+<text class="s" x="410.0" y="460" text-anchor="middle">hand-formatted, 1 page</text>
+<text class="s" x="410.0" y="474" text-anchor="middle">edited via resume_edit_lib.py</text>
+<rect class="bx" x="550" y="420" width="180" height="70" rx="10"/>
+<text class="t" x="640.0" y="442" text-anchor="middle">SWE / ML / Data variants</text>
+<text class="s" x="640.0" y="460" text-anchor="middle">build_variants_from_master.py</text>
+<text class="s" x="640.0" y="474" text-anchor="middle">Word COM -&gt; PDF, page check</text>
+<rect class="bx store" x="780" y="420" width="180" height="70" rx="4"/>
+<text class="t" x="870.0" y="442" text-anchor="middle">Frozen per-app PDF</text>
+<text class="s" x="870.0" y="460" text-anchor="middle">applications/{Co}_{Role}_{track}_{date}</text>
+<text class="s" x="870.0" y="474" text-anchor="middle">jd_ats_match.py: baseline -&gt; tailored</text>
+<line class="ar" x1="270" y1="455.0" x2="320" y2="455.0" marker-end="url(#arrow)"/>
+<text class="al" x="295.0" y="449.0" text-anchor="middle">text edits</text>
+<line class="ar" x1="500" y1="455.0" x2="550" y2="455.0" marker-end="url(#arrow)"/>
+<text class="al" x="525.0" y="449.0" text-anchor="middle">3 swaps</text>
+<line class="ar" x1="730" y1="455.0" x2="780" y2="455.0" marker-end="url(#arrow)"/>
+<text class="al" x="755.0" y="449.0" text-anchor="middle">copy + tailor</text>
+<line class="ar" x1="870.0" y1="420" x2="640.0" y2="360" marker-end="url(#arrow)"/>
+<text class="al" x="765.0" y="394.0" text-anchor="start">one file per role</text>
+<text class="lane" x="190" y="410" text-anchor="start">RESUME SYSTEM</text>
+<rect class="bx" x="550" y="600" width="180" height="70" rx="10"/>
+<text class="t" x="640.0" y="622" text-anchor="middle">Outreach pair</text>
+<text class="s" x="640.0" y="640" text-anchor="middle">connect note under 300 chars</text>
+<text class="s" x="640.0" y="654" text-anchor="middle">cold email under 60 words</text>
+<rect class="bx human" x="780" y="600" width="180" height="70" rx="10"/>
+<text class="t" x="870.0" y="622" text-anchor="middle">Mihir sends</text>
+<text class="s" x="870.0" y="640" text-anchor="middle">connect first, email next AM</text>
+<text class="s" x="870.0" y="654" text-anchor="middle">one follow-up max</text>
+<rect class="bx store" x="1010" y="600" width="200" height="70" rx="4"/>
+<text class="t" x="1110.0" y="622" text-anchor="middle">Sent_Messages_Log.md</text>
+<text class="s" x="1110.0" y="640" text-anchor="middle">+ Notion OUTREACH tag</text>
+<text class="s" x="1110.0" y="654" text-anchor="middle">+ Follow-up date (+7 days)</text>
+<rect class="bx" x="320" y="600" width="180" height="70" rx="10"/>
+<text class="t" x="410.0" y="622" text-anchor="middle">Pulse</text>
+<text class="s" x="410.0" y="640" text-anchor="middle">deadlines &lt;= 10 days, follow-ups due,</text>
+<text class="s" x="410.0" y="654" text-anchor="middle">stale rows, top 3 priorities</text>
+<rect class="bx" x="90" y="600" width="180" height="70" rx="10"/>
+<text class="t" x="180.0" y="622" text-anchor="middle">pipeline.py stale / analytics</text>
+<text class="s" x="180.0" y="640" text-anchor="middle">weekly liveness prune</text>
+<text class="s" x="180.0" y="654" text-anchor="middle">conversion by track and variant</text>
+<path class="ar" d="M 1110 360 L 1110 540 L 640 540 L 640 600" marker-end="url(#arrow)"/>
+<text class="al" x="880" y="534" text-anchor="middle">startups only, skip big-cos</text>
+<line class="ar" x1="730" y1="635.0" x2="780" y2="635.0" marker-end="url(#arrow)"/>
+<text class="al" x="755.0" y="629.0" text-anchor="middle">drafts</text>
+<line class="ar" x1="960" y1="635.0" x2="1010" y2="635.0" marker-end="url(#arrow)"/>
+<text class="al" x="985.0" y="629.0" text-anchor="middle">once sent</text>
+<path class="ar" d="M 1210 635 L 1232 635 L 1232 108 L 1210 108" marker-end="url(#arrow)"/>
+<text class="al" x="1224" y="380" text-anchor="end">Follow-up date</text>
+<line class="ar" x1="320" y1="635.0" x2="270" y2="635.0" marker-end="url(#arrow)"/>
+<text class="al" x="295.0" y="629.0" text-anchor="middle">weekly</text>
+<path class="ar" d="M 180 360 L 180 560 L 410 560 L 410 600" marker-end="url(#arrow)"/>
+<text class="al" x="410" y="554" text-anchor="middle">reads cache</text>
+<rect class="bx store" x="90" y="740" width="1120" height="80" rx="4"/>
+<text class="t" x="650.0" y="762" text-anchor="middle">Memory + handover docs (updated after every scan and every application)</text>
+<text class="s" x="650.0" y="780" text-anchor="middle">MEMORY.md index, application-status, bigco-no-sponsor skip list, relevance rule, YC weekly cap, OPT timeline</text>
+<path class="ar dash" d="M 1150 360 L 1150 740" marker-end="url(#arrow)"/>
+<text class="al" x="1150" y="734" text-anchor="middle">status snapshot</text>
+<path class="ar dash" d="M 600 156 L 600 190 L 40 190 L 40 780 L 90 780" marker-end="url(#arrow)"/>
+<text class="al" x="40" y="184" text-anchor="middle">no-sponsor quotes to skip list</text>
+</svg></div>
+<figcaption>Figure 1. Postings flow from sources through scan, verification and scoring into Notion; the apply pipeline pulls from a ranked batch, consumes a frozen resume, and hands Mihir the file and answers; outreach and follow-up loop back into Notion; memory and handover docs record state after every step. Orange boxes are the two steps only Mihir performs.</figcaption>
+</figure>
+</section>
+<section id="scan">
+<h2>Scan: four lanes, same funnel</h2>
+<figure>
+<div class="scroll"><svg role="img" aria-label="Four scan lanes each pass through filters, ATS verification and dedupe before logging to Notion" viewBox="0 0 1240 560" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<text class="lane" x="24" y="44" text-anchor="start">Dec 16 2026 scan, actual counts</text>
+<rect class="bx" x="40" y="70" width="250" height="80" rx="10"/>
+<text class="t" x="165.0" y="92" text-anchor="middle">GenAI / FDE startups</text>
+<text class="s" x="165.0" y="110" text-anchor="middle">about 350 Ashby, Greenhouse, Lever boards</text>
+<rect class="bx gate" x="340" y="70" width="220" height="80" rx="10"/>
+<text class="t" x="450.0" y="92" text-anchor="middle">Filters</text>
+<text class="s" x="450.0" y="110" text-anchor="middle">posted in last 5 weeks, US only</text>
+<text class="s" x="450.0" y="124" text-anchor="middle">level: new grad to about 3 yrs</text>
+<text class="s" x="450.0" y="138" text-anchor="middle">avoid-list, blocked companies</text>
+<rect class="bx" x="610" y="70" width="200" height="80" rx="10"/>
+<text class="t" x="710.0" y="92" text-anchor="middle">Verify on ATS</text>
+<text class="s" x="710.0" y="110" text-anchor="middle">live? work-auth quote?</text>
+<text class="s" x="710.0" y="124" text-anchor="middle">YOE line? grad window?</text>
+<rect class="bx store" x="860" y="70" width="150" height="80" rx="4"/>
+<text class="t" x="935.0" y="92" text-anchor="middle">35 live</text>
+<text class="s" x="935.0" y="110" text-anchor="middle">VERIFIED LIVE table</text>
+<text class="s" x="935.0" y="124" text-anchor="middle">+ could-not-verify, skip</text>
+<rect class="bx store" x="1060" y="70" width="150" height="80" rx="4"/>
+<text class="t" x="1135.0" y="92" text-anchor="middle">28 logged</text>
+<text class="s" x="1135.0" y="110" text-anchor="middle">after dedupe + rubric</text>
+<text class="s" x="1135.0" y="124" text-anchor="middle">into Notion To Apply</text>
+<line class="ar" x1="290" y1="110.0" x2="340" y2="110.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="560" y1="110.0" x2="610" y2="110.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="810" y1="110.0" x2="860" y2="110.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="1010" y1="110.0" x2="1060" y2="110.0" marker-end="url(#arrow)"/>
+<rect class="bx" x="40" y="180" width="250" height="80" rx="10"/>
+<text class="t" x="165.0" y="202" text-anchor="middle">SWE at H-1B sponsors</text>
+<text class="s" x="165.0" y="220" text-anchor="middle">18,832 ATS postings on 180 boards + 3 GitHub boards</text>
+<rect class="bx gate" x="340" y="180" width="220" height="80" rx="10"/>
+<text class="t" x="450.0" y="202" text-anchor="middle">Filters</text>
+<text class="s" x="450.0" y="220" text-anchor="middle">posted in last 5 weeks, US only</text>
+<text class="s" x="450.0" y="234" text-anchor="middle">level: new grad to about 3 yrs</text>
+<text class="s" x="450.0" y="248" text-anchor="middle">avoid-list, blocked companies</text>
+<rect class="bx" x="610" y="180" width="200" height="80" rx="10"/>
+<text class="t" x="710.0" y="202" text-anchor="middle">Verify on ATS</text>
+<text class="s" x="710.0" y="220" text-anchor="middle">live? work-auth quote?</text>
+<text class="s" x="710.0" y="234" text-anchor="middle">YOE line? grad window?</text>
+<rect class="bx store" x="860" y="180" width="150" height="80" rx="4"/>
+<text class="t" x="935.0" y="202" text-anchor="middle">34 live</text>
+<text class="s" x="935.0" y="220" text-anchor="middle">VERIFIED LIVE table</text>
+<text class="s" x="935.0" y="234" text-anchor="middle">+ could-not-verify, skip</text>
+<rect class="bx store" x="1060" y="180" width="150" height="80" rx="4"/>
+<text class="t" x="1135.0" y="202" text-anchor="middle">27 logged</text>
+<text class="s" x="1135.0" y="220" text-anchor="middle">after dedupe + rubric</text>
+<text class="s" x="1135.0" y="234" text-anchor="middle">into Notion To Apply</text>
+<line class="ar" x1="290" y1="220.0" x2="340" y2="220.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="560" y1="220.0" x2="610" y2="220.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="810" y1="220.0" x2="860" y2="220.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="1010" y1="220.0" x2="1060" y2="220.0" marker-end="url(#arrow)"/>
+<rect class="bx" x="40" y="290" width="250" height="80" rx="10"/>
+<text class="t" x="165.0" y="312" text-anchor="middle">ML / CV / health-AI / data</text>
+<text class="s" x="165.0" y="330" text-anchor="middle">about 90 boards + Workday, Eightfold, Workable</text>
+<rect class="bx gate" x="340" y="290" width="220" height="80" rx="10"/>
+<text class="t" x="450.0" y="312" text-anchor="middle">Filters</text>
+<text class="s" x="450.0" y="330" text-anchor="middle">posted in last 5 weeks, US only</text>
+<text class="s" x="450.0" y="344" text-anchor="middle">level: new grad to about 3 yrs</text>
+<text class="s" x="450.0" y="358" text-anchor="middle">avoid-list, blocked companies</text>
+<rect class="bx" x="610" y="290" width="200" height="80" rx="10"/>
+<text class="t" x="710.0" y="312" text-anchor="middle">Verify on ATS</text>
+<text class="s" x="710.0" y="330" text-anchor="middle">live? work-auth quote?</text>
+<text class="s" x="710.0" y="344" text-anchor="middle">YOE line? grad window?</text>
+<rect class="bx store" x="860" y="290" width="150" height="80" rx="4"/>
+<text class="t" x="935.0" y="312" text-anchor="middle">42 live</text>
+<text class="s" x="935.0" y="330" text-anchor="middle">VERIFIED LIVE table</text>
+<text class="s" x="935.0" y="344" text-anchor="middle">+ could-not-verify, skip</text>
+<rect class="bx store" x="1060" y="290" width="150" height="80" rx="4"/>
+<text class="t" x="1135.0" y="312" text-anchor="middle">30 logged</text>
+<text class="s" x="1135.0" y="330" text-anchor="middle">after dedupe + rubric</text>
+<text class="s" x="1135.0" y="344" text-anchor="middle">into Notion To Apply</text>
+<line class="ar" x1="290" y1="330.0" x2="340" y2="330.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="560" y1="330.0" x2="610" y2="330.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="810" y1="330.0" x2="860" y2="330.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="1010" y1="330.0" x2="1060" y2="330.0" marker-end="url(#arrow)"/>
+<rect class="bx" x="40" y="400" width="250" height="80" rx="10"/>
+<text class="t" x="165.0" y="422" text-anchor="middle">LinkedIn guest scrape</text>
+<text class="s" x="165.0" y="440" text-anchor="middle">49 cards, 22 shortlisted, each re-opened on the ATS</text>
+<rect class="bx gate" x="340" y="400" width="220" height="80" rx="10"/>
+<text class="t" x="450.0" y="422" text-anchor="middle">Filters</text>
+<text class="s" x="450.0" y="440" text-anchor="middle">posted in last 5 weeks, US only</text>
+<text class="s" x="450.0" y="454" text-anchor="middle">level: new grad to about 3 yrs</text>
+<text class="s" x="450.0" y="468" text-anchor="middle">avoid-list, blocked companies</text>
+<rect class="bx" x="610" y="400" width="200" height="80" rx="10"/>
+<text class="t" x="710.0" y="422" text-anchor="middle">Verify on ATS</text>
+<text class="s" x="710.0" y="440" text-anchor="middle">live? work-auth quote?</text>
+<text class="s" x="710.0" y="454" text-anchor="middle">YOE line? grad window?</text>
+<rect class="bx store" x="860" y="400" width="150" height="80" rx="4"/>
+<text class="t" x="935.0" y="422" text-anchor="middle">12 recommended</text>
+<text class="s" x="935.0" y="440" text-anchor="middle">VERIFIED LIVE table</text>
+<text class="s" x="935.0" y="454" text-anchor="middle">+ could-not-verify, skip</text>
+<rect class="bx store" x="1060" y="400" width="150" height="80" rx="4"/>
+<text class="t" x="1135.0" y="422" text-anchor="middle">6 logged</text>
+<text class="s" x="1135.0" y="440" text-anchor="middle">after dedupe + rubric</text>
+<text class="s" x="1135.0" y="454" text-anchor="middle">into Notion To Apply</text>
+<line class="ar" x1="290" y1="440.0" x2="340" y2="440.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="560" y1="440.0" x2="610" y2="440.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="810" y1="440.0" x2="860" y2="440.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="1010" y1="440.0" x2="1060" y2="440.0" marker-end="url(#arrow)"/>
+<text class="cap" x="40" y="530" text-anchor="start">Skipped with a quote this round: PayPal Recent Grad, Veeva, IMC, Roku, Meow, iManage, Munich Re, Wolverine, Palantir Warp Speed, Provectus, Qualcomm Associate DS. Each goes into the skip-list memory so later scans never re-surface it.</text>
+</svg></div>
+<figcaption>Figure 2. Each lane narrows thousands of postings to a few dozen verified rows. The verification step is where most honesty work happens: every sponsorship call is backed by a quoted sentence from the posting, or marked silent.</figcaption>
+</figure>
+</section>
+<section id="resume">
+<h2>Resume system: one source of truth, three variants, frozen copies</h2>
+<figure>
+<div class="scroll"><svg role="img" aria-label="Resume content flows from GitHub repos to the content bank, master document, generated variants, page checks and frozen per-application copies" viewBox="0 0 1240 420" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<rect class="bx store" x="40" y="60" width="200" height="80" rx="4"/>
+<text class="t" x="140.0" y="82" text-anchor="middle">GitHub repos</text>
+<text class="s" x="140.0" y="100" text-anchor="middle">agentic-investor, rapid_route,</text>
+<text class="s" x="140.0" y="114" text-anchor="middle">realtime-telemetry-api, ...</text>
+<rect class="bx store" x="300" y="60" width="220" height="80" rx="4"/>
+<text class="t" x="410.0" y="82" text-anchor="middle">Resume_Master_Reference.md</text>
+<text class="s" x="410.0" y="100" text-anchor="middle">every bullet, project, metric,</text>
+<text class="s" x="410.0" y="114" text-anchor="middle">interview talking points, honesty notes</text>
+<rect class="bx" x="580" y="60" width="200" height="80" rx="10"/>
+<text class="t" x="680.0" y="82" text-anchor="middle">Mihir_Shinde_Resume.docx</text>
+<text class="s" x="680.0" y="100" text-anchor="middle">hand-formatted master, 1 page</text>
+<text class="s" x="680.0" y="114" text-anchor="middle">across-run edits, rewrite_project()</text>
+<rect class="bx" x="840" y="60" width="180" height="80" rx="10"/>
+<text class="t" x="930.0" y="82" text-anchor="middle">build_variants_from_master.py</text>
+<text class="s" x="930.0" y="100" text-anchor="middle">swaps: SkinSafe title,</text>
+<text class="s" x="930.0" y="114" text-anchor="middle">skills order, one project line</text>
+<rect class="bx store" x="1060" y="60" width="150" height="80" rx="4"/>
+<text class="t" x="1135.0" y="82" text-anchor="middle">SWE / ML / Data</text>
+<text class="s" x="1135.0" y="100" text-anchor="middle">.docx + .pdf</text>
+<line class="ar" x1="240" y1="100.0" x2="300" y2="100.0" marker-end="url(#arrow)"/>
+<text class="al" x="270.0" y="94.0" text-anchor="middle">verified facts</text>
+<line class="ar" x1="520" y1="100.0" x2="580" y2="100.0" marker-end="url(#arrow)"/>
+<text class="al" x="550.0" y="94.0" text-anchor="middle">text only</text>
+<line class="ar" x1="780" y1="100.0" x2="840" y2="100.0" marker-end="url(#arrow)"/>
+<text class="al" x="810.0" y="94.0" text-anchor="middle">template</text>
+<line class="ar" x1="1020" y1="100.0" x2="1060" y2="100.0" marker-end="url(#arrow)"/>
+<text class="al" x="1040.0" y="94.0" text-anchor="middle">3 files</text>
+<rect class="bx gate" x="580" y="220" width="200" height="70" rx="10"/>
+<text class="t" x="680.0" y="242" text-anchor="middle">Word COM export</text>
+<text class="s" x="680.0" y="260" text-anchor="middle">SaveAs PDF, ComputeStatistics(2)</text>
+<text class="s" x="680.0" y="274" text-anchor="middle">must equal 1 page</text>
+<rect class="bx gate" x="840" y="220" width="180" height="70" rx="10"/>
+<text class="t" x="930.0" y="242" text-anchor="middle">pymupdf line check</text>
+<text class="s" x="930.0" y="260" text-anchor="middle">last text line y &lt;= about 780</text>
+<text class="s" x="930.0" y="274" text-anchor="middle">no orphan second lines</text>
+<rect class="bx store" x="1060" y="220" width="150" height="70" rx="4"/>
+<text class="t" x="1135.0" y="242" text-anchor="middle">applications/</text>
+<text class="s" x="1135.0" y="260" text-anchor="middle">frozen copy per role,</text>
+<text class="s" x="1135.0" y="274" text-anchor="middle">never edited after submit</text>
+<path class="ar" d="M 1135 140 L 1135 190 L 680 190 L 680 220" marker-end="url(#arrow)"/>
+<text class="al" x="900" y="184" text-anchor="middle">after any edit</text>
+<line class="ar" x1="780" y1="255.0" x2="840" y2="255.0" marker-end="url(#arrow)"/>
+<text class="al" x="810.0" y="249.0" text-anchor="middle">pass</text>
+<line class="ar" x1="1020" y1="255.0" x2="1060" y2="255.0" marker-end="url(#arrow)"/>
+<text class="al" x="1040.0" y="249.0" text-anchor="middle">stage</text>
+<rect class="bx" x="300" y="220" width="220" height="70" rx="10"/>
+<text class="t" x="410.0" y="242" text-anchor="middle">jd_ats_match.py</text>
+<text class="s" x="410.0" y="260" text-anchor="middle">baseline vs tailored keyword coverage</text>
+<text class="s" x="410.0" y="274" text-anchor="middle">target 75-85 percent, honest only</text>
+<path class="ar" d="M 1135 290 L 1135 330 L 410 330 L 410 290" marker-end="url(#arrow)"/>
+<text class="al" x="770" y="324" text-anchor="middle">score shown to Mihir before every submit</text>
+<rect class="bx lane" x="40" y="220" width="200" height="70" rx="10"/>
+<text class="t" x="140.0" y="242" text-anchor="middle">Standing rules</text>
+<text class="s" x="140.0" y="260" text-anchor="middle">no fabricated skills or metrics</text>
+<text class="s" x="140.0" y="274" text-anchor="middle">no AI tells, structural bold only</text>
+<line class="ar" x1="240" y1="255.0" x2="300" y2="255.0" marker-end="url(#arrow)"/>
+<text class="al" x="270.0" y="249.0" text-anchor="middle">governs</text>
+<text class="cap" x="40" y="395" text-anchor="start">Project scheme (Dec 16 2026): master, base and Data show Agentic Investor + Dispatch + AI Healthcare; SWE swaps AI Healthcare for the Telemetry API; ML swaps Dispatch for SoulSupport.</text>
+</svg></div>
+<figcaption>Figure 3. Facts flow from GitHub into the content bank, then into the hand-formatted master. Variants are generated, not hand-edited, and every change passes two page-fit checks before a frozen copy is staged for one application.</figcaption>
+</figure>
+</section>
+<section id="apply">
+<h2>Per-application pipeline: the nine SOP steps</h2>
+<figure>
+<div class="scroll"><svg role="img" aria-label="Nine steps from reading the job description through gates, logging, staging a frozen resume, tailoring, form walkthrough, submission and marking applied" viewBox="0 0 1240 400" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<rect class="bx" x="20" y="80" width="124" height="90" rx="10"/>
+<text class="t" x="82.0" y="102" text-anchor="middle">1 Read whole JD</text>
+<text class="s" x="82.0" y="120" text-anchor="middle">extract every must-do</text>
+<text class="s" x="82.0" y="134" text-anchor="middle">real JD text required</text>
+<rect class="bx gate" x="156" y="80" width="124" height="90" rx="10"/>
+<text class="t" x="218.0" y="102" text-anchor="middle">2 Four gates</text>
+<text class="s" x="218.0" y="120" text-anchor="middle">grad window, YOE &lt;= 3,</text>
+<text class="s" x="218.0" y="134" text-anchor="middle">sponsorship per req, avoid-list</text>
+<rect class="bx gate" x="292" y="80" width="124" height="90" rx="10"/>
+<text class="t" x="354.0" y="102" text-anchor="middle">3 Verdict</text>
+<text class="s" x="354.0" y="120" text-anchor="middle">fit / reach / skip</text>
+<text class="s" x="354.0" y="134" text-anchor="middle">honest reasoning</text>
+<rect class="bx store" x="428" y="80" width="124" height="90" rx="4"/>
+<text class="t" x="490.0" y="102" text-anchor="middle">4 Log to Notion</text>
+<text class="s" x="490.0" y="120" text-anchor="middle">Relevance, Deadline,</text>
+<text class="s" x="490.0" y="134" text-anchor="middle">Sponsorship, Track</text>
+<rect class="bx" x="564" y="80" width="124" height="90" rx="10"/>
+<text class="t" x="626.0" y="102" text-anchor="middle">5 Stage frozen resume</text>
+<text class="s" x="626.0" y="120" text-anchor="middle">best-fit variant</text>
+<text class="s" x="626.0" y="134" text-anchor="middle">applications/ folder</text>
+<rect class="bx" x="700" y="80" width="124" height="90" rx="10"/>
+<text class="t" x="762.0" y="102" text-anchor="middle">6 Tailor + ATS</text>
+<text class="s" x="762.0" y="120" text-anchor="middle">JD analysis, strategy,</text>
+<text class="s" x="762.0" y="134" text-anchor="middle">weave true keywords, humanize</text>
+<rect class="bx" x="836" y="80" width="124" height="90" rx="10"/>
+<text class="t" x="898.0" y="102" text-anchor="middle">7 Form walkthrough</text>
+<text class="s" x="898.0" y="120" text-anchor="middle">auth No, sponsor Yes,</text>
+<text class="s" x="898.0" y="134" text-anchor="middle">grad Dec 2026, one hook</text>
+<rect class="bx human" x="972" y="80" width="124" height="90" rx="10"/>
+<text class="t" x="1034.0" y="102" text-anchor="middle">8 Submit</text>
+<text class="s" x="1034.0" y="120" text-anchor="middle">Mihir uploads + sends</text>
+<rect class="bx store" x="1108" y="80" width="124" height="90" rx="4"/>
+<text class="t" x="1170.0" y="102" text-anchor="middle">9 Mark Applied</text>
+<text class="s" x="1170.0" y="120" text-anchor="middle">Notion + status memory</text>
+<text class="s" x="1170.0" y="134" text-anchor="middle">then outreach pair</text>
+<line class="ar" x1="144" y1="125.0" x2="156" y2="125.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="280" y1="125.0" x2="292" y2="125.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="416" y1="125.0" x2="428" y2="125.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="552" y1="125.0" x2="564" y2="125.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="688" y1="125.0" x2="700" y2="125.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="824" y1="125.0" x2="836" y2="125.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="960" y1="125.0" x2="972" y2="125.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="1096" y1="125.0" x2="1108" y2="125.0" marker-end="url(#arrow)"/>
+<rect class="bx store" x="292" y="240" width="124" height="60" rx="4"/>
+<text class="t" x="354.0" y="262" text-anchor="middle">Rejected / Watching</text>
+<text class="s" x="354.0" y="280" text-anchor="middle">with reason</text>
+<line class="ar" x1="354.0" y1="170" x2="354.0" y2="240" marker-end="url(#arrow)"/>
+<text class="al" x="364.0" y="209.0" text-anchor="start">skip</text>
+<rect class="bx store" x="428" y="240" width="124" height="60" rx="4"/>
+<text class="t" x="490.0" y="262" text-anchor="middle">To Apply, REACH</text>
+<text class="s" x="490.0" y="280" text-anchor="middle">flagged</text>
+<path class="ar" d="M 354 170 L 354 210 L 490 210 L 490 240" marker-end="url(#arrow)"/>
+<text class="al" x="490" y="204" text-anchor="middle">reach</text>
+<rect class="bx lane" x="20" y="240" width="260" height="60" rx="10"/>
+<text class="t" x="150.0" y="262" text-anchor="middle">If JD text cannot be fetched</text>
+<text class="s" x="150.0" y="280" text-anchor="middle">stop and ask Mihir to paste it</text>
+<line class="ar" x1="82.0" y1="170" x2="150.0" y2="240" marker-end="url(#arrow)"/>
+<text class="al" x="126.0" y="209.0" text-anchor="start">SPA or 403</text>
+<rect class="bx store" x="700" y="240" width="260" height="60" rx="4"/>
+<text class="t" x="830.0" y="262" text-anchor="middle">ATS score card</text>
+<text class="s" x="830.0" y="280" text-anchor="middle">Baseline X% -&gt; Tailored Y%, matched, real gaps</text>
+<line class="ar" x1="762.0" y1="170" x2="830.0" y2="240" marker-end="url(#arrow)"/>
+<text class="al" x="806.0" y="209.0" text-anchor="start">always shown</text>
+<text class="cap" x="20" y="370" text-anchor="start">Honesty checks on every application: Agentic Investor is paper trading only; AI Healthcare was frontend + API on a team; SkinSafe is non-diagnostic; never overclaim years or tools.</text>
+</svg></div>
+<figcaption>Figure 4. One role at a time. Gates come before any resume work so no effort goes into roles that cannot sponsor. The ATS score is displayed before submission, and the frozen file is the only one Mihir uploads.</figcaption>
+</figure>
+</section>
+<section id="relevance">
+<h2>Relevance scoring rubric</h2>
+<figure>
+<div class="scroll"><svg role="img" aria-label="Relevance score built from sponsorship, level fit, skill fit and location, mapped to five bands" viewBox="0 0 1240 440" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<text class="lane" x="24" y="44" text-anchor="start">Relevance = sum of four parts, clipped to 0-100</text>
+<rect class="bx" x="40" y="70" width="270" height="120" rx="10"/>
+<text class="t" x="175.0" y="92" text-anchor="middle">Sponsorship</text>
+<text class="s" x="175.0" y="110" text-anchor="middle">Sponsors stated  +30</text>
+<text class="s" x="175.0" y="124" text-anchor="middle">Silent / unknown  +10</text>
+<text class="s" x="175.0" y="138" text-anchor="middle">No sponsorship  skip, log Rejected</text>
+<rect class="bx" x="330" y="70" width="270" height="120" rx="10"/>
+<text class="t" x="465.0" y="92" text-anchor="middle">Level fit</text>
+<text class="s" x="465.0" y="110" text-anchor="middle">new grad, 1+, 1-3 yrs  +25</text>
+<text class="s" x="465.0" y="124" text-anchor="middle">2+ or 2-4 yrs  +22</text>
+<text class="s" x="465.0" y="138" text-anchor="middle">3+ reach  +12, 5+  +5</text>
+<text class="s" x="465.0" y="152" text-anchor="middle">senior / staff / lead  skip</text>
+<rect class="bx" x="620" y="70" width="270" height="120" rx="10"/>
+<text class="t" x="755.0" y="92" text-anchor="middle">Skill fit</text>
+<text class="s" x="755.0" y="110" text-anchor="middle">bullseye lane  +25</text>
+<text class="s" x="755.0" y="124" text-anchor="middle">strong  +18</text>
+<text class="s" x="755.0" y="138" text-anchor="middle">moderate  +12</text>
+<text class="s" x="755.0" y="152" text-anchor="middle">borderline  +6</text>
+<rect class="bx" x="910" y="70" width="270" height="120" rx="10"/>
+<text class="t" x="1045.0" y="92" text-anchor="middle">Location + extras</text>
+<text class="s" x="1045.0" y="110" text-anchor="middle">remote US or NJ/NYC  +5</text>
+<text class="s" x="1045.0" y="124" text-anchor="middle">big metro  +3, SF only  0</text>
+<text class="s" x="1045.0" y="138" text-anchor="middle">health-AI tie, fresh under 72h  +2-3</text>
+<text class="s" x="1045.0" y="152" text-anchor="middle">giant with 0% history  -3-5</text>
+<text class="lbl" x="40" y="232" text-anchor="start">Resulting bands (Aug 2026 backfill of 100 rows, reused Dec 2026):</text>
+<rect class="bx store" x="40" y="250" width="180" height="64" rx="4"/>
+<text class="t" x="130.0" y="272" text-anchor="middle">85-95</text>
+<text class="s" x="130.0" y="290" text-anchor="middle">standout: explicit sponsor + level + bullseye</text>
+<rect class="bx store" x="230" y="250" width="230" height="64" rx="4"/>
+<text class="t" x="345.0" y="272" text-anchor="middle">70-84</text>
+<text class="s" x="345.0" y="290" text-anchor="middle">strong: sponsor stated or bullseye fit</text>
+<rect class="bx" x="470" y="250" width="230" height="64" rx="10"/>
+<text class="t" x="585.0" y="272" text-anchor="middle">55-69</text>
+<text class="s" x="585.0" y="290" text-anchor="middle">solid: silent sponsor, decent fit</text>
+<rect class="bx" x="710" y="250" width="200" height="64" rx="10"/>
+<text class="t" x="810.0" y="272" text-anchor="middle">45-54</text>
+<text class="s" x="810.0" y="290" text-anchor="middle">weak: level or skill mismatch</text>
+<rect class="bx" x="920" y="250" width="260" height="64" rx="10"/>
+<text class="t" x="1050.0" y="272" text-anchor="middle">under 45</text>
+<text class="s" x="1050.0" y="290" text-anchor="middle">reach or misaligned, skip</text>
+<text class="cap" x="40" y="350" text-anchor="start">Examples from today: Clera-hosted Research Engineer AI Evals 83 (sponsor stated, 0-3 yrs, evals bullseye). Tennr Associate FDE 70 (silent, 0-2 yrs, health-AI, NYC). Apple Evolve 47 (silent, new grad, but July 2027 start risks the OPT clock).</text>
+<text class="cap" x="40" y="372" text-anchor="start">pipeline.py batch sorts To Apply rows by this score plus sponsor and freshness bonuses; a deadline within 10 days overrides the sort.</text>
+</svg></div>
+<figcaption>Figure 5. The score is a hand-applied rubric, set at row creation so the batch ranker can order new rows against old ones. Sponsorship dominates on purpose: an F-1 candidate cannot convert a no-sponsor role no matter how good the fit.</figcaption>
+</figure>
+</section>
+<section id="outreach">
+<h2>Outreach and follow-up loop</h2>
+<figure>
+<div class="scroll"><svg role="img" aria-label="Outreach flow from an applied startup role through target selection, email verification, drafting, sending, logging, Notion tagging, follow-up and reply handling" viewBox="0 0 1240 380" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<rect class="bx store" x="40" y="70" width="200" height="80" rx="4"/>
+<text class="t" x="140.0" y="92" text-anchor="middle">Applied (startup)</text>
+<text class="s" x="140.0" y="110" text-anchor="middle">big-cos skipped:</text>
+<text class="s" x="140.0" y="124" text-anchor="middle">0% conversion history</text>
+<rect class="bx" x="300" y="70" width="200" height="80" rx="10"/>
+<text class="t" x="400.0" y="92" text-anchor="middle">Pick target</text>
+<text class="s" x="400.0" y="110" text-anchor="middle">recruiter / talent &gt; engineer &gt; founder</text>
+<text class="s" x="400.0" y="124" text-anchor="middle">agency recruiters = many roles</text>
+<rect class="bx" x="560" y="70" width="200" height="80" rx="10"/>
+<text class="t" x="660.0" y="92" text-anchor="middle">Find + verify email</text>
+<text class="s" x="660.0" y="110" text-anchor="middle">first@company pattern, Hunter,</text>
+<text class="s" x="660.0" y="124" text-anchor="middle">mailtester before sending</text>
+<rect class="bx" x="820" y="70" width="200" height="80" rx="10"/>
+<text class="t" x="920.0" y="92" text-anchor="middle">Draft pair</text>
+<text class="s" x="920.0" y="110" text-anchor="middle">connect note &lt; 300 chars</text>
+<text class="s" x="920.0" y="124" text-anchor="middle">email &lt; 60 words, one true hook</text>
+<rect class="bx human" x="1060" y="70" width="150" height="80" rx="10"/>
+<text class="t" x="1135.0" y="92" text-anchor="middle">Mihir sends</text>
+<text class="s" x="1135.0" y="110" text-anchor="middle">connect first; email</text>
+<text class="s" x="1135.0" y="124" text-anchor="middle">next morning their TZ</text>
+<line class="ar" x1="240" y1="110.0" x2="300" y2="110.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="500" y1="110.0" x2="560" y2="110.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="760" y1="110.0" x2="820" y2="110.0" marker-end="url(#arrow)"/>
+<line class="ar" x1="1020" y1="110.0" x2="1060" y2="110.0" marker-end="url(#arrow)"/>
+<rect class="bx store" x="820" y="230" width="200" height="70" rx="4"/>
+<text class="t" x="920.0" y="252" text-anchor="middle">Sent_Messages_Log.md</text>
+<text class="s" x="920.0" y="270" text-anchor="middle">full text, hook tag, reply tag</text>
+<rect class="bx store" x="560" y="230" width="200" height="70" rx="4"/>
+<text class="t" x="660.0" y="252" text-anchor="middle">Notion row</text>
+<text class="s" x="660.0" y="270" text-anchor="middle">OUTREACH: line, Referral field,</text>
+<text class="s" x="660.0" y="284" text-anchor="middle">Follow-up = sent + 7 days</text>
+<rect class="bx" x="300" y="230" width="200" height="70" rx="10"/>
+<text class="t" x="400.0" y="252" text-anchor="middle">Follow-up due</text>
+<text class="s" x="400.0" y="270" text-anchor="middle">one nudge, then stop</text>
+<text class="s" x="400.0" y="284" text-anchor="middle">surfaced in pulse</text>
+<rect class="bx gate" x="40" y="230" width="200" height="70" rx="10"/>
+<text class="t" x="140.0" y="252" text-anchor="middle">Reply handling</text>
+<text class="s" x="140.0" y="270" text-anchor="middle">confirm req and level in first reply</text>
+<text class="s" x="140.0" y="284" text-anchor="middle">YC: max 5 founder messages / week</text>
+<path class="ar" d="M 1135 150 L 1135 265 L 1020 265" marker-end="url(#arrow)"/>
+<text class="al" x="1150" y="210" text-anchor="middle">once sent</text>
+<line class="ar" x1="820" y1="265.0" x2="760" y2="265.0" marker-end="url(#arrow)"/>
+<text class="al" x="790.0" y="259.0" text-anchor="middle">tag</text>
+<line class="ar" x1="560" y1="265.0" x2="500" y2="265.0" marker-end="url(#arrow)"/>
+<text class="al" x="530.0" y="259.0" text-anchor="middle">date reached</text>
+<line class="ar" x1="300" y1="265.0" x2="240" y2="265.0" marker-end="url(#arrow)"/>
+<text class="al" x="270.0" y="259.0" text-anchor="middle">if they answer</text>
+<text class="cap" x="40" y="345" text-anchor="start">pipeline.py outreach reads the log and reports reply rate by channel and hook, so the hook bank in Cold_Outreach_Kit.md gets pruned to what actually works.</text>
+</svg></div>
+<figcaption>Figure 6. Outreach happens only after an application is in, only at startups, and every sent message is logged once so reply rates can be measured by channel and hook.</figcaption>
+</figure>
+</section>
+<section id="compare">
+<h2>Current flow vs proposed flow, side by side</h2>
+<figure>
+<div class="scroll"><svg role="img" aria-label="Seven stages of the job-hunt pipeline shown twice: how each runs today on the left and how the research proposes to change it on the right" viewBox="0 0 1240 900" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<text class="lane" x="40" y="44" text-anchor="start">CURRENT (as run through Dec 16 2026)</text>
+<text class="lane" x="680" y="44" text-anchor="start">PROPOSED (from the Dec 17 research)</text>
+<rect class="bx" x="40" y="60" width="540" height="92" rx="10"/>
+<text class="t" x="310.0" y="82" text-anchor="middle">Discover: now</text>
+<text class="s" x="310.0" y="100" text-anchor="middle">Batch scans launched by hand: 3 lane agents,</text>
+<text class="s" x="310.0" y="114" text-anchor="middle">linkedin_search.py, GitHub READMEs, YC WaaS</text>
+<text class="s" x="310.0" y="128" text-anchor="middle">posted-in-5-weeks window; hours to days of lag</text>
+<rect class="bx store" x="680" y="60" width="540" height="92" rx="4"/>
+<text class="t" x="950.0" y="82" text-anchor="middle">Discover: proposed</text>
+<text class="s" x="950.0" y="100" text-anchor="middle">Event alerts: changedetection.io on ATS JSON, listings.json,</text>
+<text class="s" x="950.0" y="114" text-anchor="middle">hnrss + aijobs RSS -&gt; Discord, 5-min checks; career-ops registry;</text>
+<text class="s" x="950.0" y="128" text-anchor="middle">JobSpy 24h; Handshake OPT filter, Jobright tag, TrueUp, Zapply, VC boards</text>
+<line class="ar dash" x1="580" y1="106.0" x2="680" y2="106.0" marker-end="url(#arrow)"/>
+<text class="al" x="630.0" y="100.0" text-anchor="middle">change</text>
+<rect class="bx" x="40" y="172" width="540" height="92" rx="10"/>
+<text class="t" x="310.0" y="194" text-anchor="middle">Verify sponsorship: now</text>
+<text class="s" x="310.0" y="212" text-anchor="middle">Read the work-auth line per posting</text>
+<text class="s" x="310.0" y="226" text-anchor="middle">memory skip-list of blocked programs</text>
+<text class="s" x="310.0" y="240" text-anchor="middle">company H-1B history checked by hand</text>
+<rect class="bx store" x="680" y="172" width="540" height="92" rx="4"/>
+<text class="t" x="950.0" y="194" text-anchor="middle">Verify sponsorship: proposed</text>
+<text class="s" x="950.0" y="212" text-anchor="middle">Computed sponsor score 0-100: DOL LCA FY25-26 + USCIS hub</text>
+<text class="s" x="950.0" y="226" text-anchor="middle">volume, Level II share, recency, approvals, metro, cap-exempt +25</text>
+<text class="s" x="950.0" y="240" text-anchor="middle">JD line still decides; score replaces the manual middle step</text>
+<line class="ar dash" x1="580" y1="218.0" x2="680" y2="218.0" marker-end="url(#arrow)"/>
+<text class="al" x="630.0" y="212.0" text-anchor="middle">change</text>
+<rect class="bx" x="40" y="284" width="540" height="92" rx="10"/>
+<text class="t" x="310.0" y="306" text-anchor="middle">Score relevance: now</text>
+<text class="s" x="310.0" y="324" text-anchor="middle">Hand rubric at row creation:</text>
+<text class="s" x="310.0" y="338" text-anchor="middle">sponsor + level + skill + location</text>
+<text class="s" x="310.0" y="352" text-anchor="middle">about 200 rows per scan, slow and the bottleneck</text>
+<rect class="bx store" x="680" y="284" width="540" height="92" rx="4"/>
+<text class="t" x="950.0" y="306" text-anchor="middle">Score relevance: proposed</text>
+<text class="s" x="950.0" y="324" text-anchor="middle">score.py: regex gates -&gt; skill extraction -&gt; bge-m3 + reranker</text>
+<text class="s" x="950.0" y="338" text-anchor="middle">-&gt; Claude judge (structured JSON) -&gt; ridge fit vs hand scores</text>
+<text class="s" x="950.0" y="352" text-anchor="middle">adds posting-age decay, applicant count, cohort flag, pay band vs Level II</text>
+<line class="ar dash" x1="580" y1="330.0" x2="680" y2="330.0" marker-end="url(#arrow)"/>
+<text class="al" x="630.0" y="324.0" text-anchor="middle">change</text>
+<rect class="bx" x="40" y="396" width="540" height="92" rx="10"/>
+<text class="t" x="310.0" y="418" text-anchor="middle">Role coverage: now</text>
+<text class="s" x="310.0" y="436" text-anchor="middle">Tracks: SWE / ML / AI / Data</text>
+<text class="s" x="310.0" y="450" text-anchor="middle">GenAI + FDE as one startup lane</text>
+<text class="s" x="310.0" y="464" text-anchor="middle">company preference informal</text>
+<rect class="bx store" x="680" y="396" width="540" height="92" rx="4"/>
+<text class="t" x="950.0" y="418" text-anchor="middle">Role coverage: proposed</text>
+<text class="s" x="950.0" y="436" text-anchor="middle">First-class: Applied AI, commercial FDE, Health-AI SWE,</text>
+<text class="s" x="950.0" y="450" text-anchor="middle">ML Platform, applied CV, Data Eng; opportunistic: MTS, AS-I, quant dev</text>
+<text class="s" x="950.0" y="464" text-anchor="middle">company tiers 1-4 drive &#x27;better company first&#x27;</text>
+<line class="ar dash" x1="580" y1="442.0" x2="680" y2="442.0" marker-end="url(#arrow)"/>
+<text class="al" x="630.0" y="436.0" text-anchor="middle">change</text>
+<rect class="bx" x="40" y="508" width="540" height="92" rx="10"/>
+<text class="t" x="310.0" y="530" text-anchor="middle">Resume: now</text>
+<text class="s" x="310.0" y="548" text-anchor="middle">Master + SWE / ML / Data variants, frozen per app</text>
+<text class="s" x="310.0" y="562" text-anchor="middle">60-term skills wall, no headline</text>
+<text class="s" x="310.0" y="576" text-anchor="middle">keyword ATS match treated as a gate</text>
+<rect class="bx store" x="680" y="508" width="540" height="92" rx="4"/>
+<text class="t" x="950.0" y="530" text-anchor="middle">Resume: proposed</text>
+<text class="s" x="950.0" y="548" text-anchor="middle">Headline per variant; Agentic Investor as 2 bullets; Telemetry on base</text>
+<text class="s" x="950.0" y="562" text-anchor="middle">4-line evidenced skills; honesty fixes (SkinSafe eval, CAIT deploy)</text>
+<text class="s" x="950.0" y="576" text-anchor="middle">OpenResume parse test; ATS match becomes a tailoring aid</text>
+<line class="ar dash" x1="580" y1="554.0" x2="680" y2="554.0" marker-end="url(#arrow)"/>
+<text class="al" x="630.0" y="548.0" text-anchor="middle">change</text>
+<rect class="bx" x="40" y="620" width="540" height="92" rx="10"/>
+<text class="t" x="310.0" y="642" text-anchor="middle">Apply + outreach: now</text>
+<text class="s" x="310.0" y="660" text-anchor="middle">Mihir submits by hand</text>
+<text class="s" x="310.0" y="674" text-anchor="middle">outreach pair for startups only, one follow-up</text>
+<text class="s" x="310.0" y="688" text-anchor="middle">no timing rule</text>
+<rect class="bx store" x="680" y="620" width="540" height="92" rx="4"/>
+<text class="t" x="950.0" y="642" text-anchor="middle">Apply + outreach: proposed</text>
+<text class="s" x="950.0" y="660" text-anchor="middle">Simplify Copilot autofill, review every field, never Autopilot</text>
+<text class="s" x="950.0" y="674" text-anchor="middle">outreach pair wherever a warm path exists (referral 40% vs 3% cold)</text>
+<text class="s" x="950.0" y="688" text-anchor="middle">apply within 48h; Rutgers alumni DMs &lt;= 5/wk; Refer.me 1/wk</text>
+<line class="ar dash" x1="580" y1="666.0" x2="680" y2="666.0" marker-end="url(#arrow)"/>
+<text class="al" x="630.0" y="660.0" text-anchor="middle">change</text>
+<rect class="bx" x="40" y="732" width="540" height="92" rx="10"/>
+<text class="t" x="310.0" y="754" text-anchor="middle">Interview prep: now</text>
+<text class="s" x="310.0" y="772" text-anchor="middle">Mihir preps on his own</text>
+<text class="s" x="310.0" y="786" text-anchor="middle">no shared plan or tracking</text>
+<rect class="bx store" x="680" y="732" width="540" height="92" rx="4"/>
+<text class="t" x="950.0" y="754" text-anchor="middle">Interview prep: proposed</text>
+<text class="s" x="950.0" y="772" text-anchor="middle">Roadmap site: 16 weeks Dec 22 -&gt; Apr 11, role-track toggle</text>
+<text class="s" x="950.0" y="786" text-anchor="middle">DSA + debugging + AI-assisted + GenAI system design + behavioral</text>
+<text class="s" x="950.0" y="800" text-anchor="middle">daily 2-hr routine, onsite-week protocol, progress log</text>
+<line class="ar dash" x1="580" y1="778.0" x2="680" y2="778.0" marker-end="url(#arrow)"/>
+<text class="al" x="630.0" y="772.0" text-anchor="middle">change</text>
+<text class="cap" x="40" y="870" text-anchor="start">Everything in the right column is a proposal. Nothing is built yet except the research write-up and the roadmap site; the sponsor score and score.py are weekend builds, the alerting needs Docker, and the resume edits wait until wave 1 of applications is out.</text>
+</svg></div>
+<figcaption>Figure 7. Same seven stages on both sides. The left column is the pipeline drawn in Figures 1 to 6; the right column is what the Dec 17 research recommends. Dashed arrows mark where a stage changes.</figcaption>
+</figure>
+</section>
+
+<section id="roles">
+<h2>Who does what, and what each file is for</h2>
+<div class="two">
+<table>
+<thead><tr><th>Claude plus scripts</th><th>Mihir</th></tr></thead>
+<tbody>
+<tr><td>Run scans, verify postings, score and log to Notion</td><td>Decide which roles to fire first</td></tr>
+<tr><td>Edit resume text, rebuild variants, check page fit</td><td>Confirm facts (GPA, what shipped) and upload files</td></tr>
+<tr><td>Read each JD, run gates, tailor, show the ATS score</td><td>Submit the application</td></tr>
+<tr><td>Draft connect notes and cold emails</td><td>Send them, confirm when sent</td></tr>
+<tr><td>Keep Notion, logs, memory and handover docs current</td><td>Interview prep and building projects</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>File</th><th>Role in the process</th></tr></thead>
+<tbody>
+<tr><td><code>Job_Search_Prompt.md</code></td><td>Scan specification: lanes, windows, filters, output tables</td></tr>
+<tr><td><code>linkedin_search.py</code></td><td>LinkedIn guest-page scraper with sponsorship regex</td></tr>
+<tr><td><code>Applying_Outreach_SOP.md</code></td><td>The nine application steps and the outreach checklist</td></tr>
+<tr><td><code>jd_ats_match.py</code></td><td>Keyword coverage of a resume PDF against one JD</td></tr>
+<tr><td><code>build_variants_from_master.py</code>, <code>resume_edit_lib.py</code></td><td>Generate SWE, ML, Data variants from the master</td></tr>
+<tr><td><code>pipeline.py</code>, <code>notion_cache.json</code></td><td>Batch ranking, stale pruning, funnel analytics</td></tr>
+<tr><td><code>Sent_Messages_Log.md</code>, <code>Cold_Outreach_Kit.md</code></td><td>Record of sent outreach; templates and hook bank</td></tr>
+<tr><td><code>PIPELINE_HANDOVER.md</code>, memory folder</td><td>State for the next session: status, skip list, rules</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="weak">
+<h2>Where the current process is weakest</h2>
+<table>
+<thead><tr><th>Weak point</th><th>Effect today</th></tr></thead>
+<tbody>
+<tr><td>Relevance is a hand-applied rubric</td><td>Consistent but slow; no semantic match between resume text and JD text</td></tr>
+<tr><td>Notion SQL queries share a workspace quota</td><td>Cache refresh and dedupe queries fail for about an hour after heavy use; view mode is the fallback</td></tr>
+<tr><td>LinkedIn cards carry no JD text</td><td>Every LinkedIn hit needs a second fetch on the company ATS before it can be trusted</td></tr>
+<tr><td>Scans are launched manually</td><td>Postings older than a few days at fire time lose the early-applicant advantage</td></tr>
+<tr><td>Keyword-only ATS matcher</td><td>Measures term overlap, not whether the bullet proves the skill</td></tr>
+<tr><td>One-page resume is at capacity</td><td>Every new project or skill forces a trade; SWE variant is the tightest</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</body>
+</html>

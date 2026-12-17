@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interview prep checklist</title>
+<meta name="claude:search" content="A self-paced, mobile-friendly technical interview preparation checklist for a new-grad software, AI or data engineer: sections for DSA patterns, testing, debugging, AI-assisted rounds, prompting skill, low-level design, system design, GenAI and evals, AI trends, SQL, web, ML, data engineering, FDE, healthcare vocabulary, behavioral, story bank, mocks, onsite prep and per-company additions, each item with what to learn, what to practice and links. Progress saves in the browser.">
+<meta name="theme-color" content="#c2541a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f4ef; --fg: #1d2326; --muted: #5d666c; --line: #d6d1c6; --panel: #fbfaf7; --panel2: #efece4;
+  --accent: #c2541a; --accent-soft: #f6e3d7; --ok: #2f7d4f; --ok-soft: #dcefe2;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif; --font-mono: "IBM Plex Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16191c; --fg: #e8e6df; --muted: #a2a7ab; --line: #363c42; --panel: #1e2327; --panel2: #262b30; --accent: #f08a4b; --accent-soft: #3a2a20; --ok: #6cc08a; --ok-soft: #1f3a2a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+a { color: var(--accent); }
+main { max-width: 980px; margin: 0 auto; padding: 0 14px 90px; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 -14px; padding: 8px 14px 6px; }
+.top .row { display: flex; align-items: center; gap: 8px; }
+.top h1 { font-size: 1.1rem; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .total { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; font: inherit; font-size: 0.88rem; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; min-height: 36px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tools { display: flex; gap: 6px; align-items: center; padding: 2px 0 4px; flex-wrap: wrap; }
+select, button.btn, a.btn { font: inherit; font-size: 0.88rem; min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+select { flex: 1; min-width: 0; max-width: 100%; }
+.intro { color: var(--muted); font-size: 0.95rem; margin: 14px 0 8px; }
+.trends { background: var(--panel2); border-radius: 12px; padding: 12px 14px; margin: 10px 0 18px; }
+.trends summary { cursor: pointer; font-weight: 600; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.trends summary::-webkit-details-marker { display: none; }
+.trends summary::after { content: "+"; font-family: var(--font-mono); color: var(--muted); } .trends[open] summary::after { content: "–"; }
+.trends ul { margin: 8px 0 0; padding-left: 18px; } .trends li { margin: 6px 0; font-size: 0.95rem; } .trends b { font-weight: 600; }
+details.sec { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; overflow: hidden; }
+details.sec summary { list-style: none; cursor: pointer; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; min-height: 48px; }
+details.sec summary::-webkit-details-marker { display: none; }
+details.sec summary h2 { font-size: 1.05rem; margin: 0; line-height: 1.3; }
+details.sec summary .pct { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+details.sec summary .bar { grid-column: 1 / -1; margin: 2px 0 0; }
+details.sec summary .tags { grid-column: 1 / -1; display: flex; gap: 4px; flex-wrap: wrap; }
+.tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; background: var(--panel2); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.bar { height: 5px; background: var(--panel2); border-radius: 3px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--ok); transition: width .2s; }
+.body { padding: 0 14px 10px; border-top: 1px solid var(--line); }
+.note { color: var(--muted); font-size: 0.92rem; margin: 10px 0 6px; }
+label.ck { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 12px 0; border-top: 1px dashed var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+label.ck:first-of-type { border-top: 0; }
+label.ck input { margin: 3px 0 0; width: 22px; height: 22px; accent-color: var(--accent); }
+.t { font-weight: 600; line-height: 1.35; }
+label.ck.done .t { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.p { font-size: 0.92rem; margin: 4px 0 0; color: var(--fg); } .p b { color: var(--muted); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.links a, .links span.lbl { font-size: 0.85rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; color: var(--accent); line-height: 1.2; }
+.links a.q { color: var(--muted); border-style: dashed; } .links a.q::before { content: "search: "; }
+.links span.lbl { border: 0; color: var(--muted); padding-left: 0; }
+.cos { margin: 22px 0; } .cos summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 10px 0; min-height: 40px; }
+.wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; min-width: 760px; width: 100%; font-size: 0.86rem; } th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--muted); font-weight: 600; }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 26px; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; opacity: 0; transition: opacity .2s; pointer-events: none; } .toast.on { opacity: 1; }
+@media (min-width: 760px) {
+  .top h1 { font-size: 1.3rem; }
+  .body { padding: 0 18px 12px; }
+  details.sec summary { padding: 14px 18px; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div class="row"><h1>Interview prep checklist</h1><span class="total" id="total"></span></div>
+  <div class="chips" id="tracks" role="group" aria-label="Track filter"></div>
+  <div class="tools">
+    <select id="jump" aria-label="Jump to section"><option value="">Jump to section</option></select>
+    <button class="btn" id="toggleall" type="button">Expand all</button>
+    <a class="btn" href="news.html">News</a>
+    <button class="btn" id="more" type="button" aria-expanded="false">More</button>
+  </div>
+  <div class="tools" id="moretools" hidden>
+    <button class="btn" id="export" type="button">Export progress</button>
+    <button class="btn" id="import" type="button">Import</button>
+    <button class="btn" id="reset" type="button">Reset</button>
+    <a class="btn" href="process.html">Process map</a>
+    <input type="file" id="file" accept="application/json" hidden>
+  </div>
+</div>
+
+<p class="intro">Everything to study and practice for new-grad SWE, Applied AI, FDE, MLE and Data Engineering loops as they run in late 2026. No dates. Tick things off at your own pace; progress stays in this browser (export it to move between phone and laptop). Pick a track to hide sections that do not apply.</p>
+
+<details class="trends" id="trends"><summary>What changed in interviews, and why this list looks the way it does</summary><ul id="trendlist"></ul></details>
+
+<div id="sections"></div>
+<div id="applied"></div>
+
+<details class="cos" id="cos">
+  <summary>Company interview formats (who does what, and whether AI is allowed)</summary>
+  <div class="wrap" id="cosbody"></div>
+</details>
+
+<footer>Sources: Dec 2026 research (research/raw/04_interview_topics.md, 05_roadmap_resources.md, Job_Search_Research_Dec2026_part2.md).</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="checklist.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  const KEY = "checklist.v1";
+  const wide = window.matchMedia("(min-width: 760px)").matches;
+  let state = { track: "all", checks: {}, open: {} };
+  function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === "object") state = Object.assign(state, s); } catch (e) {} if (!state.open) state.open = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function $(id) { return document.getElementById(id); }
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1800); }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  function itemId(secId, i) { return secId + "-" + i; }
+  function visible(sec) { return state.track === "all" || !sec.tracks || !sec.tracks.length || sec.tracks.includes(state.track); }
+  function pctOf(secId, items) { const n = items.length; const d = items.filter((_, i) => state.checks[itemId(secId, i)]).length; return [d, n]; }
+  function isOpen(id) { return id in state.open ? !!state.open[id] : wide; }
+  function trackLabel(t) { const m = { swe: "SWE", fde: "FDE", ai: "Applied AI", mle: "MLE", de: "Data eng" }; return m[t] || t; }
+
+  function renderTracks() {
+    const all = Object.assign({ all: "All tracks" }, CL.tracks);
+    $("tracks").innerHTML = Object.entries(all).map(([k, v]) => `<button type="button" class="chip" data-track="${k}" aria-pressed="${k === state.track}">${esc(k === "all" ? v : trackLabel(k) + " · " + v)}</button>`).join("");
+  }
+  function renderJump() {
+    const opts = CL.sections.filter(visible).map(s => { const [d, n] = pctOf(s.id, s.items); return `<option value="${s.id}">${esc(s.title)} (${d}/${n})</option>`; });
+    (CL.applied || []).forEach(a => { opts.push(`<option value="ap-${slug(a.name)}">${esc(a.name)}</option>`); });
+    $("jump").innerHTML = `<option value="">Jump to section</option>` + opts.join("");
+  }
+  function renderTrends() { $("trendlist").innerHTML = CL.trends.map(([h, b]) => `<li><b>${esc(h)}.</b> ${esc(b)}</li>`).join(""); }
+  function linkChips(it) {
+    const links = (it.l || []).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`);
+    const qs = (it.s || []).map(q => `<a class="q" href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(q)}</a>`);
+    const all = links.concat(qs);
+    return all.length ? `<div class="links">${all.join("")}</div>` : "";
+  }
+  function item(secId, it, i) {
+    const id = itemId(secId, i); const on = !!state.checks[id];
+    return `<label class="ck${on ? " done" : ""}"><input type="checkbox" data-check="${id}"${on ? " checked" : ""}><span>
+      <span class="t">${esc(it.t)}</span>
+      ${it.p ? `<div class="p"><b>Practice:</b> ${esc(it.p)}</div>` : ""}
+      ${linkChips(it)}
+    </span></label>`;
+  }
+  function section(id, title, note, items, tags, extra) {
+    const [d, n] = pctOf(id, items); const pct = n ? Math.round(100 * d / n) : 0;
+    return `<details class="sec" id="${esc(id)}" data-sec="${esc(id)}"${isOpen(id) ? " open" : ""}>
+      <summary><h2>${esc(title)}</h2><span class="pct">${d}/${n}</span>
+        ${tags && tags.length ? `<span class="tags">${tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</span>` : ""}
+        <div class="bar"><i style="width:${pct}%"></i></div></summary>
+      <div class="body">${note ? `<p class="note">${esc(note)}</p>` : ""}${extra || ""}${items.map((it, i) => item(id, it, i)).join("")}</div>
+    </details>`;
+  }
+  function renderSections() {
+    $("sections").innerHTML = CL.sections.filter(visible).map(sec => section(sec.id, sec.title, sec.note, sec.items, (sec.tracks || []).map(trackLabel))).join("");
+  }
+  function renderApplied() {
+    const list = CL.applied || [];
+    const head = `<h2 style="font-size:1.05rem;margin:22px 0 4px">Added after applying</h2><p class="note" style="margin-top:0">Company and role specific. Reported questions come from public posts and are tagged with their source; treat them as what to expect, not a script.</p>`;
+    if (!list.length) { $("applied").innerHTML = head + `<p class="note">Empty for now. After each application, company-specific topics and the interview questions other candidates have reported get added here.</p>`; return; }
+    $("applied").innerHTML = head + list.map(a => {
+      const id = "ap-" + slug(a.name);
+      const qs = (a.questions || []).length ? `<p class="p" style="margin-top:8px"><b>Reported questions and rounds:</b></p><ul class="p" style="margin:2px 0 6px;padding-left:18px">${a.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul>` : "";
+      const src = (a.sources || []).length ? `<div class="links"><span class="lbl">Sources:</span>${a.sources.map(([nm, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(nm)}</a>`).join("")}</div>` : "";
+      const tags = [a.role, a.applied ? "applied " + a.applied : ""].filter(Boolean);
+      return section(id, a.name, a.note, a.topics || [], tags, qs + src);
+    }).join("");
+  }
+  function renderCompanies() {
+    if (typeof RM === "undefined" || !RM.companies) return;
+    $("cosbody").innerHTML = `<table><thead><tr><th>Company</th><th>Screen / OA</th><th>Onsite</th><th>AI policy</th><th>Timeline</th></tr></thead><tbody>${RM.companies.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <p class="note">AI policy summary. Allowed or graded: ${esc(RM.aiPolicy[0][1])}. Partial: ${esc(RM.aiPolicy[1][1])}. Prohibited: ${esc(RM.aiPolicy[2][1])}.</p>`;
+  }
+  function renderTotal() {
+    let d = 0, n = 0;
+    CL.sections.filter(visible).forEach(s => { const [a, b] = pctOf(s.id, s.items); d += a; n += b; });
+    (CL.applied || []).forEach(a => { const [x, y] = pctOf("ap-" + slug(a.name), a.topics || []); d += x; n += y; });
+    $("total").textContent = `${d} / ${n}`;
+    const anyClosed = Array.from(document.querySelectorAll("details.sec")).some(d => !d.open);
+    $("toggleall").textContent = anyClosed ? "Expand all" : "Collapse all";
+  }
+  function renderAll() { renderTracks(); renderSections(); renderApplied(); renderJump(); renderTotal(); }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-track]");
+    if (t) { state.track = t.dataset.track; save(); renderAll(); }
+  });
+  document.addEventListener("toggle", e => {
+    const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.dataset.sec) return;
+    state.open[d.dataset.sec] = d.open; save(); renderTotal();
+  }, true);
+  document.addEventListener("change", e => {
+    const c = e.target.closest("input[data-check]");
+    if (!c) return;
+    if (c.checked) state.checks[c.dataset.check] = Date.now(); else delete state.checks[c.dataset.check];
+    save();
+    c.closest("label").classList.toggle("done", c.checked);
+    const det = c.closest("details.sec"); const secId = det.dataset.sec;
+    const items = secId.startsWith("ap-") ? ((CL.applied || []).find(a => "ap-" + slug(a.name) === secId) || {}).topics || [] : (CL.sections.find(s => s.id === secId) || {}).items || [];
+    const [d, n] = pctOf(secId, items);
+    det.querySelector(".pct").textContent = `${d}/${n}`; det.querySelector(".bar i").style.width = (n ? Math.round(100 * d / n) : 0) + "%";
+    renderJump(); renderTotal();
+  });
+  $("jump").addEventListener("change", e => {
+    const id = e.target.value; if (!id) return;
+    const el = $(id); if (el) { el.open = true; state.open[id] = true; save(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    e.target.value = "";
+  });
+  $("toggleall").addEventListener("click", () => {
+    const all = Array.from(document.querySelectorAll("details.sec")); const open = all.some(d => !d.open);
+    all.forEach(d => { d.open = open; state.open[d.dataset.sec] = open; }); save(); renderTotal();
+  });
+  $("more").addEventListener("click", () => { const m = $("moretools"); m.hidden = !m.hidden; $("more").setAttribute("aria-expanded", String(!m.hidden)); });
+  $("export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "checklist-progress.json"; a.click(); URL.revokeObjectURL(a.href); toast("Exported");
+  });
+  $("import").addEventListener("click", () => $("file").click());
+  $("file").addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader(); r.onload = () => { try { const s = JSON.parse(r.result); if (s && s.checks) { state = Object.assign(state, s); save(); renderAll(); toast("Imported"); } } catch (err) { toast("Not a valid file"); } }; r.readAsText(f); e.target.value = "";
+  });
+  let resetArmed = false;
+  $("reset").addEventListener("click", () => {
+    if (!resetArmed) { resetArmed = true; $("reset").textContent = "Click again to clear"; setTimeout(() => { resetArmed = false; $("reset").textContent = "Reset"; }, 3000); return; }
+    state.checks = {}; save(); renderAll(); resetArmed = false; $("reset").textContent = "Reset"; toast("Progress cleared");
+  });
+
+  load(); renderTrends(); renderCompanies(); renderAll();
+})();
+</script>
+</body>
+</html>
